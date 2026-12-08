@@ -1,0 +1,308 @@
+:root {
+  /* Hogwarts Obsidian & Burnished Gold Game-UI Palette */
+  --bg-color: #07080d;
+  --bg-elevated: #0d1019;
+  --card-bg: rgba(16, 19, 30, 0.78);
+  --card-hover: rgba(24, 28, 44, 0.92);
+
+  --text-primary: #f6efe2; /* Warm parchment ivory */
+  --text-secondary: #aeb6ca;
+  --text-muted: #6c7489;
+
+  /* Dynamic House / Arcane Accent Tokens (Default: Hogwarts Gold) */
+  --accent-color: #e5b94c;
+  --accent-bright: #ffe18c;
+  --accent-deep: #9f751d;
+  --accent-glow: rgba(229, 185, 76, 0.38);
+  --accent-soft: rgba(229, 185, 76, 0.12);
+  --mana-color: #62d8e8;
+  --mana-glow: rgba(98, 216, 232, 0.35);
+
+  --border-arcane: rgba(229, 185, 76, 0.22);
+  --border-subtle: rgba(255, 255, 255, 0.07);
+
+  /* Typography */
+  --font-display: 'Cinzel Decorative', 'Cinzel', serif;
+  --font-heading: 'Cinzel', serif;
+  --font-primary: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-signature: 'Cormorant Garamond', Georgia, serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --border-radius-sm: 10px;
+  --border-radius-md: 18px;
+  --border-radius-lg: 26px;
+
+  --lumos-intensity: 1;
+}
+
+/* Interactive House Aura Themes */
+[data-house='gryffindor'] {
+  --accent-color: #e65c4f;
+  --accent-bright: #ffb178;
+  --accent-deep: #8f221b;
+  --accent-glow: rgba(230, 92, 79, 0.42);
+  --accent-soft: rgba(230, 92, 79, 0.14);
+  --border-arcane: rgba(230, 92, 79, 0.28);
+}
+
+[data-house='ravenclaw'] {
+  --accent-color: #5b9bff;
+  --accent-bright: #a6cbff;
+  --accent-deep: #1e4b96;
+  --accent-glow: rgba(91, 155, 255, 0.42);
+  --accent-soft: rgba(91, 155, 255, 0.14);
+  --border-arcane: rgba(91, 155, 255, 0.28);
+}
+
+[data-house='slytherin'] {
+  --accent-color: #3ddc97;
+  --accent-bright: #8ef5c5;
+  --accent-deep: #146c48;
+  --accent-glow: rgba(61, 220, 151, 0.4);
+  --accent-soft: rgba(61, 220, 151, 0.13);
+  --border-arcane: rgba(61, 220, 151, 0.28);
+}
+
+[data-house='hufflepuff'] {
+  --accent-color: #f3c13a;
+  --accent-bright: #ffe68e;
+  --accent-deep: #9e7710;
+  --accent-glow: rgba(243, 193, 58, 0.42);
+  --accent-soft: rgba(243, 193, 58, 0.14);
+  --border-arcane: rgba(243, 193, 58, 0.28);
+}
+
+[data-lumos='true'] {
+  --bg-color: #0b0d17;
+  --card-bg: rgba(22, 26, 42, 0.85);
+  --lumos-intensity: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 18px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-primary);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.65;
+  overflow-x: hidden;
+  font-weight: 400;
+  transition: background-color 0.5s ease;
+  background-image:
+    radial-gradient(circle at 18% 12%, var(--accent-soft) 0%, transparent 40%),
+    radial-gradient(circle at 82% 38%, rgba(98, 216, 232, 0.06) 0%, transparent 42%),
+    radial-gradient(circle at 50% 85%, var(--accent-soft) 0%, transparent 45%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  letter-spacing: 0.04em;
+}
+
+.app-wrapper {
+  position: relative;
+  min-height: 100vh;
+}
+
+.main-stage {
+  position: relative;
+  z-index: 2;
+}
+
+/* Container - full fluid width matching hero alignment */
+.container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 5%;
+}
+
+/* Systematic Section Header */
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  background: var(--accent-soft);
+  border: 1px solid var(--border-arcane);
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.35);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4vw, 3.4rem);
+  color: var(--text-primary);
+  line-height: 1.12;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.section-title .gold-highlight {
+  background: linear-gradient(120deg, var(--accent-bright), var(--accent-color), var(--accent-bright));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 6s linear infinite;
+}
+
+.rune-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 18px 0 28px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.rune-divider::before,
+.rune-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+  opacity: 0.55;
+}
+
+.rune-divider span {
+  color: var(--accent-color);
+  font-size: 0.9rem;
+  filter: drop-shadow(0 0 8px var(--accent-glow));
+}
+
+/* Game-UI Buttons */
+.btn-arcane {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 28px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.btn-arcane-primary {
+  background: linear-gradient(135deg, var(--accent-bright) 0%, var(--accent-color) 55%, var(--accent-deep) 100%);
+  color: #090a10;
+  border: 1px solid var(--accent-bright);
+  box-shadow: 0 8px 28px var(--accent-glow);
+}
+
+.btn-arcane-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transition: left 0.6s ease;
+}
+
+.btn-arcane-primary:hover::before {
+  left: 140%;
+}
+
+.btn-arcane-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px var(--accent-glow);
+}
+
+.btn-arcane-outline {
+  background: rgba(16, 19, 30, 0.72);
+  color: var(--text-primary);
+  border: 1px solid var(--border-arcane);
+  backdrop-filter: blur(10px);
+}
+
+.btn-arcane-outline:hover {
+  border-color: var(--accent-color);
+  color: var(--accent-bright);
+  background: var(--accent-soft);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 16px var(--accent-glow);
+}
+
+/* Ornate Game-UI Corner Frame */
+.arcane-panel {
+  position: relative;
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--border-arcane);
+  border-radius: var(--border-radius-md);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.arcane-panel:hover {
+  border-color: var(--border-arcane);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.6), 0 0 28px var(--accent-soft);
+}
+
+/* Animations */
+@keyframes goldShimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spinReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--accent-deep), var(--accent-color));
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-bright);
+}
+
+@media (max-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}

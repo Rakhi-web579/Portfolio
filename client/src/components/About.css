@@ -1,0 +1,255 @@
+.hp-about {
+  padding: 52px 0;
+  position: relative;
+}
+
+.chronicle-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr;
+  gap: 36px;
+  align-items: center;
+  margin-bottom: 36px;
+}
+
+.chronicle-prose {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--text-secondary);
+  font-size: 1.06rem;
+  line-height: 1.8;
+}
+
+.chronicle-prose strong {
+  color: var(--accent-bright);
+  font-weight: 600;
+}
+
+/* Wizard Dossier Card */
+.dossier-card {
+  padding: 28px;
+}
+
+.dossier-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.dossier-tag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  color: var(--accent-color);
+}
+
+.dossier-status {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: #3ddc97;
+  background: rgba(61, 220, 151, 0.1);
+  border: 1px solid rgba(61, 220, 151, 0.3);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.dossier-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dossier-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.dossier-row:hover {
+  border-color: var(--border-arcane);
+  background: var(--accent-soft);
+  transform: translateX(4px);
+}
+
+.dossier-k {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--text-secondary);
+}
+
+.dossier-icon {
+  color: var(--accent-color);
+  display: flex;
+}
+
+.dossier-v {
+  font-family: var(--font-primary);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: right;
+}
+
+/* 4 Discipline Enchantment Cards */
+.disciplines-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.discipline-card {
+  padding: 28px 24px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.spotlight-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    var(--accent-soft),
+    transparent 70%
+  );
+  transition: opacity 0.3s ease;
+}
+
+.discipline-card:hover .spotlight-layer {
+  opacity: 1;
+}
+
+.discipline-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.discipline-icon-wrap {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  border: 1px solid var(--border-arcane);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-bright);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.discipline-card:hover .discipline-icon-wrap {
+  transform: scale(1.08) rotate(-4deg);
+  box-shadow: 0 0 22px var(--accent-glow);
+}
+
+.discipline-num {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.14);
+  transition: color 0.3s ease;
+}
+
+.discipline-card:hover .discipline-num {
+  color: var(--accent-color);
+}
+
+.discipline-spell {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  color: var(--mana-color);
+  margin-bottom: 6px;
+  position: relative;
+  z-index: 1;
+}
+
+.discipline-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.discipline-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 22px;
+  position: relative;
+  z-index: 1;
+}
+
+.discipline-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.discipline-bar {
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.discipline-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-color), var(--mana-color));
+}
+
+.discipline-power {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent-bright);
+}
+
+@media (max-width: 1150px) {
+  .chronicle-grid {
+    grid-template-columns: 1fr;
+  }
+  .disciplines-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .disciplines-grid {
+    grid-template-columns: 1fr;
+  }
+  .dossier-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .dossier-v {
+    text-align: left;
+  }
+}
